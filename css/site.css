@@ -83,3 +83,5 @@ section.dark .ctag,section.night .ctag{background:#F7F1EA;color:#1D120E}
 .editbar #ed-msg:empty{display:none}
 body.editing [contenteditable]{outline:1px dashed rgba(194,56,15,.55);outline-offset:3px;cursor:text}
 body.editing [contenteditable]:focus{outline:2px solid var(--harmattan)}
+
+.hero .label.lc{text-transform:none;letter-spacing:.06em;font-size:14px}

@@ -111,9 +111,9 @@ html = f"""<!doctype html>
 <a href="#columns">Columns</a><a href="#imagery">Imagery</a><a href="#video">Video</a><a href="#social">Social</a><a href="#merch">Merch</a><a href="#street">Street</a><a href="#reading">Reading</a><a href="#files">Files</a></div></nav>
 
 <header id="top" class="tx-foil" style="position:relative"><div class="grain"></div><div class="wrap hero glass">
-<div class="top"><span class="label">The Broad Media · Brand identity</span><span class="label">Lagos · 2026</span></div>
+<div class="top"><span class="label lc">the broad media · brand identity</span><span class="label lc">lagos · 2026</span></div>
 <div class="mid">{wordmark(560, "#F3E5C2", "glass")}<span class="rule"></span><span class="tag" style="font-size:clamp(26px,3vw,42px);line-height:1.25">new media for<br>the first continent</span></div>
-<div class="foot"><span class="label" style="color:var(--linen)">culture · society · geopolitics · ideas · markets</span>{mark(110)}</div></div></header>
+<div class="foot"><span class="label lc" style="color:var(--linen)">culture · society · geopolitics · ideas · markets</span>{mark(110)}</div></div></header>
 
 <section id="idea"><div class="wrap">{head("02", "The idea", "The length and breadth of a " + loopword("continent", "#C2380F", after="."),
  "The Broad is a pan-African commentary network on culture, society, geopolitics, ideas and markets. Its name means the full range: every issue, every country, every reader. Three commitments run through it: truth, objectivity and empathy.")}
