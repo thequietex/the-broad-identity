@@ -107,13 +107,15 @@ html = f"""<!doctype html>
 <link rel="stylesheet" href="css/brand.css"><link rel="stylesheet" href="css/site.css">
 </head><body>
 <nav class="top"><div class="wrap"><a class="brand" href="#top">{mark(30, "bone")}The Broad</a>
+<button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="nav-links">Menu</button>
+<div class="links" id="nav-links">
 <a href="#idea">Idea</a><a href="#logo">Logo</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#grounds">Grounds</a><a href="#fold">Fold</a>
-<a href="#columns">Columns</a><a href="#imagery">Imagery</a><a href="#video">Video</a><a href="#social">Social</a><a href="#merch">Merch</a><a href="#street">Street</a><a href="#reading">Reading</a><a href="#files">Files</a></div></nav>
+<a href="#columns">Columns</a><a href="#imagery">Imagery</a><a href="#video">Video</a><a href="#social">Social</a><a href="#merch">Merch</a><a href="#street">Street</a><a href="#reading">Reading</a><a href="#files">Files</a></div></div></nav>
 
 <header id="top" class="tx-foil" style="position:relative"><div class="grain"></div><div class="wrap hero glass">
-<div class="top"><span class="label lc">the broad media · brand identity</span><span class="label lc">lagos · 2026</span></div>
+<div class="top"><span class="label lc">the broad media · brand identity</span><span class="label lc">lagos · 2026</span><span class="m-only top-b">{mark(54)}</span></div>
 <div class="mid">{wordmark(560, "#F3E5C2", "glass")}<span class="rule"></span><span class="tag" style="font-size:clamp(26px,3vw,42px);line-height:1.25">new media for<br>the first continent</span></div>
-<div class="foot"><span class="label lc" style="color:var(--linen)">culture · society · geopolitics · ideas · markets</span>{mark(110)}</div></div></header>
+<div class="foot"><span class="label lc range" style="color:var(--linen)">culture · society · geopolitics · ideas · markets</span><span class="d-only">{mark(110)}</span></div></div></header>
 
 <section id="idea"><div class="wrap">{head("02", "The idea", "The length and breadth of a " + loopword("continent", "#C2380F", after="."),
  "The Broad is a pan-African commentary network on culture, society, geopolitics, ideas and markets. Its name means the full range: every issue, every country, every reader. Three commitments run through it: truth, objectivity and empathy.")}
@@ -195,6 +197,9 @@ html = f"""<!doctype html>
 <footer class="site"><div class="wrap" style="display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap">
 <span>The Broad Media · The Broad · The Broad Studio</span><span>Folded B and patterns by Juwon. Photographs from Pexels.</span></div></footer>
 <script>
+{{const mb=document.getElementById('menu-btn'),nl=document.getElementById('nav-links');
+mb.addEventListener('click',()=>{{const o=mb.getAttribute('aria-expanded')!=='true';mb.setAttribute('aria-expanded',o);mb.textContent=o?'Close':'Menu';nl.classList.toggle('open',o);}});
+nl.addEventListener('click',e=>{{if(e.target.closest('a')){{mb.setAttribute('aria-expanded','false');mb.textContent='Menu';nl.classList.remove('open');}}}});}}
 {{const bs=document.querySelectorAll('.pt-tabs button');
 bs.forEach(b=>b.addEventListener('click',()=>{{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));
 document.querySelectorAll('.pt[data-motif]').forEach(p=>p.style.backgroundImage=`url(assets/patterns/${{p.dataset.motif}}-${{b.dataset.way}}.svg)`);}}));}}

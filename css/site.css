@@ -31,7 +31,11 @@ figcaption span{opacity:.75;text-align:right}
 .eared.site{--e:30px}
 
 nav.top{position:sticky;top:0;z-index:50;background:var(--bone);border-bottom:1px solid rgba(29,18,14,.15)}
-nav.top .wrap{display:flex;align-items:center;gap:20px;height:56px;overflow-x:auto;white-space:nowrap}
+nav.top .wrap{display:flex;align-items:center;gap:20px;height:56px;white-space:nowrap}
+nav.top .links{display:flex;gap:20px;overflow-x:auto;scrollbar-width:none}
+nav.top .links::-webkit-scrollbar{display:none}
+.menu-btn{display:none}
+.m-only{display:none}
 nav.top a{flex:none;text-decoration:none;font-size:12px;opacity:.75;font-family:var(--label)}
 nav.top a:hover{opacity:1}
 nav.top .brand{opacity:1;display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:800;font-size:16px;margin-right:10px}
@@ -91,18 +95,9 @@ body.editing [contenteditable]:focus{outline:2px solid var(--harmattan)}
 .eared .hl{font-size:clamp(24px,3vw,38px)}
 @media(max-width:700px){
   .editbar{display:none}
-  nav.top .wrap{gap:16px;height:50px;scrollbar-width:none}
-  nav.top .wrap::-webkit-scrollbar{display:none}
   section{padding:56px 0}
   .head{margin-bottom:28px}
   h3{margin:40px 0 14px}
-  .hero{min-height:auto;gap:32px;padding-top:20px;padding-bottom:28px}
-  .hero .top{flex-direction:column;gap:4px}
-  .hero.glass .mid{flex-direction:column;align-items:flex-start;gap:18px}
-  .hero.glass .mid svg{width:100%}
-  .hero.glass .rule{width:64px;height:2px}
-  .hero .foot{grid-template-columns:1fr auto;gap:12px}
-  .hero .foot svg{width:72px;height:72px}
   #fold .grid{grid-template-columns:1fr}
   #fold .eared{aspect-ratio:16/10}
   .grid.g3:not(#fold .grid){grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -116,4 +111,27 @@ body.editing [contenteditable]:focus{outline:2px solid var(--harmattan)}
 @media(max-width:420px){
   .grid.g3:not(#fold .grid),.g4,.g5{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
   .wrap{padding:0 16px}
+}
+
+@media(max-width:700px){
+  /* menu: brand left, Menu button right, links open as a panel */
+  nav.top .wrap{height:54px;justify-content:space-between}
+  .menu-btn{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid var(--java);background:none;color:var(--java);font:600 12px/1 var(--label);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+  .menu-btn[aria-expanded=true]{background:var(--java);color:var(--bone)}
+  nav.top .links{display:none;position:absolute;left:0;right:0;top:100%;background:var(--bone);border-bottom:1px solid rgba(29,18,14,.15);
+    padding:10px 16px 18px;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px;box-shadow:0 12px 24px rgba(29,18,14,.08)}
+  nav.top .links.open{display:grid}
+  nav.top .links a{font-size:15px;opacity:1;padding:12px 0;border-bottom:1px solid rgba(29,18,14,.1)}
+  /* lead page: one centred composition that fills the screen */
+  .hero.glass{min-height:calc(100svh - 54px);grid-template-rows:auto 1fr auto;gap:0;padding-top:20px;padding-bottom:30px}
+  .hero .top{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;column-gap:12px;row-gap:2px;align-items:start}
+  .hero .top .label.lc{font-size:12.5px;grid-column:1}
+  .hero .top .top-b{display:block;grid-column:2;grid-row:1 / span 2}
+  .hero.glass .mid{flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px 0}
+  .hero.glass .mid svg{width:min(100%,340px)}
+  .hero.glass .rule{width:56px;height:2px}
+  .hero.glass .mid .tag{font-size:26px!important}
+  .hero .foot{display:block;text-align:center}
+  .hero .foot .range{font-size:13px;text-wrap:balance;line-height:1.6}
+  .d-only{display:none}
 }
