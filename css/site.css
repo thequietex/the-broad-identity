@@ -1,7 +1,7 @@
 /* The Broad brandbook site. Bone pages, flat fields, Raleway 800 headlines, Plex Mono text. */
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:var(--bone);color:var(--java);font-family:var(--mono);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;background:var(--bone);color:var(--java);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
 img,video{display:block;max-width:100%}
 .wrap{max-width:1320px;margin:0 auto;padding:0 clamp(18px,4vw,56px)}
@@ -11,18 +11,18 @@ section.night{background:var(--night);color:var(--bone)}
 section.soil{background:var(--soil);color:var(--bone)}
 section.lat{background:var(--laterite);color:var(--bone)}
 section.haze{background:var(--haze)}
-.folio{display:flex;justify-content:space-between;border-top:1px solid currentColor;padding-top:10px;margin-bottom:34px;font-size:12px}
+.folio{display:flex;justify-content:space-between;border-top:1px solid currentColor;padding-top:10px;margin-bottom:34px;font-size:12px;font-family:var(--mono)}
 .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:44px}
 @media(max-width:860px){.head{grid-template-columns:1fr;gap:16px}}
 h2{font-family:var(--head);font-weight:800;letter-spacing:-.035em;font-size:clamp(38px,5vw,64px);line-height:.98;margin:0}
 h3{font-family:var(--head);font-weight:800;letter-spacing:-.02em;font-size:22px;margin:56px 0 18px}
-.intro{font-size:15px;max-width:58ch;margin:0}
+.intro{font-size:17px;max-width:56ch;margin:0}
 .grid{display:grid;gap:20px}
 .g2{grid-template-columns:repeat(2,minmax(0,1fr))}.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
 .g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g5{grid-template-columns:repeat(5,minmax(0,1fr))}.g6{grid-template-columns:repeat(6,minmax(0,1fr))}
 @media(max-width:900px){.g3,.g4,.g5,.g6{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:1fr}}
 figure{margin:0}
-figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:9px;font-size:12px;line-height:1.4}
+figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:9px;font-size:12px;line-height:1.4;font-family:var(--mono)}
 figcaption b{font-family:var(--head);font-weight:800;font-size:13px}
 figcaption span{opacity:.75;text-align:right}
 .tile{position:relative;overflow:hidden}
@@ -32,7 +32,7 @@ figcaption span{opacity:.75;text-align:right}
 
 nav.top{position:sticky;top:0;z-index:50;background:var(--bone);border-bottom:1px solid rgba(29,18,14,.15)}
 nav.top .wrap{display:flex;align-items:center;gap:20px;height:56px;overflow-x:auto;white-space:nowrap}
-nav.top a{text-decoration:none;font-size:12px;opacity:.75}
+nav.top a{text-decoration:none;font-size:12px;opacity:.75;font-family:var(--mono)}
 nav.top a:hover{opacity:1}
 nav.top .brand{opacity:1;display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:800;font-size:16px;margin-right:10px}
 
@@ -69,3 +69,7 @@ nav.top .brand{opacity:1;display:flex;align-items:center;gap:10px;font-family:va
 footer.site{padding:40px 0;border-top:1px solid rgba(29,18,14,.2);font-size:12px}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
 section.dark .ctag,section.night .ctag{background:#F7F1EA;color:#1D120E}
+
+.hero.glass{color:var(--yellow)}
+.hero.glass .mid{display:flex;align-items:center;justify-content:center;gap:clamp(20px,4vw,60px);flex-wrap:wrap}
+.hero.glass .rule{width:2px;height:120px;background:var(--linen);opacity:.9}

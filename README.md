@@ -28,7 +28,7 @@ Two marks and a set of colour fields. The **wordmark** is "The Broad" in Raleway
 | `assets/social/` | Stories, carousel, map card, clip frame, X header, Facebook cover |
 | `assets/video/` | Mark sting, wordmark intro and outro, title card, lower third, end card, a thumbnail for each column |
 | `assets/merch/`, `assets/street/` | Prints and mockups: hoodies, tees, totes, badge, poster board, bus shelter, lightbox |
-| `assets/fonts/` | Raleway, Manrope, IBM Plex Mono (all OFL) |
+| `assets/fonts/` | Raleway, Manrope, IBM Plex Mono, Nunito Sans (all OFL) |
 | `templates/` | Every artwork as editable HTML |
 | `scripts/` | The generators (below) |
 | `docs/The-Broad-Brand-Guidelines.pdf` | The guidelines PDF |
@@ -46,7 +46,8 @@ Grounds are flat colour with fine grain by default. Textures are for moments: co
 | Headlines | Raleway 800, tight tracking |
 | Logo | Raleway 700 |
 | Taglines | Manrope 500 |
-| Reading, labels, captions, data | IBM Plex Mono |
+| Reading | Avenir Next (licensed, Monotype; installed on Apple devices). Nunito Sans is bundled as the stand-in |
+| Labels, captions, data | IBM Plex Mono |
 
 ## Rebuild the artwork
 

@@ -2,6 +2,8 @@
 @font-face{font-family:Raleway;src:url(../assets/fonts/Raleway-Variable.ttf) format("truetype");font-weight:100 900;font-display:swap}
 @font-face{font-family:Raleway;src:url(../assets/fonts/Raleway-Italic-Variable.ttf) format("truetype");font-weight:100 900;font-style:italic;font-display:swap}
 @font-face{font-family:Manrope;src:url(../assets/fonts/Manrope-Variable.ttf) format("truetype");font-weight:200 800;font-display:swap}
+@font-face{font-family:"Nunito Sans";src:url(../assets/fonts/NunitoSans-Variable.ttf) format("truetype");font-weight:200 1000;font-display:swap}
+@font-face{font-family:"Nunito Sans";src:url(../assets/fonts/NunitoSans-Italic-Variable.ttf) format("truetype");font-weight:200 1000;font-style:italic;font-display:swap}
 @font-face{font-family:"IBM Plex Mono";src:url(../assets/fonts/IBMPlexMono-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
 @font-face{font-family:"IBM Plex Mono";src:url(../assets/fonts/IBMPlexMono-Italic.ttf) format("truetype");font-weight:400;font-style:italic;font-display:swap}
 @font-face{font-family:"IBM Plex Mono";src:url(../assets/fonts/IBMPlexMono-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
@@ -12,7 +14,8 @@
   --bone:#F7F1EA;--harmattan:#EF6A24;--laterite:#C2380F;--haze:#F4B48A;--sceptre:#490B0C;--cerulean:#A4BCD4;
   --soil:#462E24;--java:#1D120E;--yellow:#F3E5C2;--linen:#CBC5BA;--soli:#9C9A97;--black:#111111;--white:#FFFFFF;
   --head:Raleway,"Helvetica Neue",Arial,sans-serif;--logo:Raleway,sans-serif;--tag:Manrope,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--body:var(--mono);
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --body:"Avenir Next","Avenir","Nunito Sans","Helvetica Neue",Arial,sans-serif;  /* Avenir Next where installed (Apple); Nunito Sans elsewhere */
   --metal:linear-gradient(45deg,#76716B 0%,#B9B4AE 48%,#F2EFEA 100%);
   --ear-hot:linear-gradient(45deg,#8A2E1A 0%,#C2380F 40%,#F4B48A 100%);
   --dusk:linear-gradient(180deg,#C2380F 0%,#EF6A24 55%,#F4B48A 100%);

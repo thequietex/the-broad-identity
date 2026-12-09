@@ -110,10 +110,10 @@ html = f"""<!doctype html>
 <a href="#idea">Idea</a><a href="#logo">Logo</a><a href="#colour">Colour</a><a href="#type">Type</a><a href="#grounds">Grounds</a><a href="#fold">Fold</a>
 <a href="#columns">Columns</a><a href="#imagery">Imagery</a><a href="#video">Video</a><a href="#social">Social</a><a href="#merch">Merch</a><a href="#street">Street</a><a href="#reading">Reading</a><a href="#files">Files</a></div></nav>
 
-<header id="top" class="g-dusk"><div class="grain"></div><div class="disc" style="width:clamp(160px,20vw,300px);aspect-ratio:1;right:22%;top:14%"></div>
-<div class="wrap hero"><div class="top"><span class="ctag" style="font-size:12px">Brandbook 02<i></i></span><span style="text-align:right">The Broad Media<br>Identity system · December 2026</span></div>
-<div class="stage">{mark(260, "harm")}</div>
-<div class="foot"><h1>The Broad</h1><span class="tag" style="font-size:clamp(18px,2vw,26px);text-align:right;line-height:1.3">new media for<br>the first continent</span></div></div></header>
+<header id="top" class="tx-foil" style="position:relative"><div class="grain"></div><div class="wrap hero glass">
+<div class="top"><span class="label">The Broad Media · Brand identity</span><span class="label">Lagos · 2026</span></div>
+<div class="mid">{wordmark(560, "#F3E5C2", "glass")}<span class="rule"></span><span class="tag" style="font-size:clamp(26px,3vw,42px);line-height:1.25">new media for<br>the first continent</span></div>
+<div class="foot"><span class="label" style="color:var(--linen)">culture · society · geopolitics · ideas · markets</span>{mark(110)}</div></div></header>
 
 <section id="idea"><div class="wrap">{head("02", "The idea", "The length and breadth of a " + loopword("continent", "#C2380F", after="."),
  "The Broad is a pan-African commentary network on culture, society, geopolitics, ideas and markets. Its name means the full range: every issue, every country, every reader. Three commitments run through it: truth, objectivity and empathy.")}
@@ -135,10 +135,10 @@ html = f"""<!doctype html>
 <div class="grid g6">{sw}</div><div class="spread">{spread}</div><p style="font-size:12px;margin:8px 0 0">Across a typical spread: Bone 30, Harmattan 18, Laterite 10, Haze 10, Sceptre 8, Soil 8, Cerulean 6, Java 6, the rest 4.</p>
 <h3>Three gradients, each with a job</h3><div class="grid g3">{grads}</div></div></section>
 
-<section id="type"><div class="wrap">{head("08", "Type", "Raleway speaks. Plex Mono reads.", "Three families, each with one job. Headlines are Raleway 800, set tight. Taglines are Manrope. Reading text, labels, captions and data are IBM Plex Mono.")}
+<section id="type"><div class="wrap">{head("08", "Type", "Raleway speaks. Avenir Next reads.", "Headlines are Raleway 800, set tight. Taglines are Manrope. Reading text is Avenir Next. Labels, captions and data are IBM Plex Mono.")}
 <div class="spec"><span>Headlines · Raleway 800</span><span class="hl" style="font-size:clamp(40px,6vw,84px)">The price of a {loopword("passport", "#C2380F")}</span></div>
 <div class="spec"><span>Taglines · Manrope 500</span><span class="tag" style="font-size:30px">new media for the first continent</span></div>
-<div class="spec"><span>Reading · Plex Mono 400</span><span style="font-size:16.5px;line-height:1.75;max-width:62ch">Every morning, millions of people cross Lagos in yellow buses that no ministry planned and no app can fully map. Long reads, newsletters and captions are set in Plex Mono at 16 to 17 px, on a 62-character line.</span></div>
+<div class="spec"><span>Reading · Avenir Next</span><span style="font-family:var(--body);font-size:19px;line-height:1.7;max-width:64ch">Every morning, millions of people cross Lagos in yellow buses that no ministry planned and no app can fully map. Long reads and newsletters are set in Avenir Next at 18 to 19 px, on a 64-character line. Where Avenir Next is not installed, Nunito Sans stands in.</span></div>
 <div class="spec"><span>Labels · Plex Mono 500</span><span class="label" style="font-size:14px">Toll Gate · Episode 04 · 12 min read</span></div>
 </div></section>
 
@@ -178,7 +178,7 @@ html = f"""<!doctype html>
 {fig(f"{A}street/wall-poster.jpg", "Poster board", "Four-sheet, dusk", "3/2")}
 <div class="grid g2" style="margin-top:20px">{fig(f"{A}street/bus-shelter.jpg", "Bus shelter", "Six-sheet, Harmattan", "4/5", pos="center")}{fig(f"{A}street/lightbox.jpg", "Street lightbox", "Salt episode", "4/5", pos="center")}</div></div></section>
 
-<section id="reading"><div class="wrap">{head("17", "Reading", "A page made for long reads.", "Plex Mono at 16.5 px on a 1.75 line, 62 characters a line. One loop in the headline, the column chip above it, the folded corner on the lead image. Bone for day, night for night.")}
+<section id="reading"><div class="wrap">{head("17", "Reading", "A page made for long reads.", "Avenir Next at 19 px on a 1.7 line, 64 characters a line. One loop in the headline, the column chip above it, the folded corner on the lead image. Bone for day, night for night.")}
 <div class="grid g2">
 <figure><a href="reading-light.html" class="tile" style="display:block;aspect-ratio:4/3"><img src="{A}site/reading-light.png" alt="Light reading page" style="width:100%;height:100%;object-fit:cover;object-position:top"></a><figcaption><b>Bone</b><span><a href="reading-light.html">Open the page</a></span></figcaption></figure>
 <figure><a href="reading-dark.html" class="tile" style="display:block;aspect-ratio:4/3"><img src="{A}site/reading-dark.png" alt="Night reading page" style="width:100%;height:100%;object-fit:cover;object-position:top"></a><figcaption><b>Night</b><span><a href="reading-dark.html">Open the page</a></span></figcaption></figure></div></div></section>
@@ -228,7 +228,7 @@ def reading(theme):
 <figure class="hero-img"><img src="assets/imagery/graded/pexels-36743658-{"cerulean" if dark else "harmattan"}.jpg" alt="A walker on a bridge over the Lagos lagoon"><span class="ear"></span></figure>
 <p class="cap">A bridge over the Lagos lagoon. Photograph: FERA, Pexels.</p>
 <div class="body">
-<p class="drop">This page shows how a long read looks in The Broad. The body is IBM Plex Mono at sixteen and a half pixels, on a line of about sixty-two characters, with generous space between lines. The first letter drops in Raleway and takes the accent colour.</p>
+<p class="drop">This page shows how a long read looks in The Broad. The body is Avenir Next at nineteen pixels, on a line of about sixty-four characters, with generous space between lines. The first letter drops in Raleway and takes the accent colour.</p>
 <p>Paragraphs are short and separated by space, not indents. Links are underlined and keep the text colour. Numbers are written the way a reader would say them, and every figure has a source.</p>
 <h2>Subheads are short and bold</h2>
 <p>Subheads are Raleway 800, a size down from the headline. Use one every four to six paragraphs on long pieces.</p>
