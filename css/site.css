@@ -1,7 +1,7 @@
 /* The Broad brandbook site. Bone pages, flat fields, Raleway 800 headlines, Plex Mono text. */
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
-body{margin:0;background:var(--bone);color:var(--java);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body{margin:0;background:var(--bone);color:var(--java);font-family:var(--body);font-weight:500;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
 a{color:inherit}
 img,video{display:block;max-width:100%}
 .wrap{max-width:1320px;margin:0 auto;padding:0 clamp(18px,4vw,56px)}
