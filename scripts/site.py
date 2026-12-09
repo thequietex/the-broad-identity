@@ -135,11 +135,11 @@ html = f"""<!doctype html>
 <div class="grid g6">{sw}</div><div class="spread">{spread}</div><p style="font-size:12px;margin:8px 0 0">Across a typical spread: Bone 30, Harmattan 18, Laterite 10, Haze 10, Sceptre 8, Soil 8, Cerulean 6, Java 6, the rest 4.</p>
 <h3>Three gradients, each with a job</h3><div class="grid g3">{grads}</div></div></section>
 
-<section id="type"><div class="wrap">{head("08", "Type", "One family, from headline to last line.", "Raleway does the talking and the reading: 800 for headlines, set tight; 500 for long reads, with level numbers. Manrope carries taglines; IBM Plex Mono labels, captions and data.")}
+<section id="type"><div class="wrap">{head("08", "Type", "One family, from headline to last line.", "One family does every job: 800 for headlines, set tight; 700 for the logo; 600 in spaced capitals for labels; 500 for taglines and long reads, with level numbers.")}
 <div class="spec"><span>Headlines · Raleway 800</span><span class="hl" style="font-size:clamp(40px,6vw,84px)">The price of a {loopword("passport", "#C2380F")}</span></div>
-<div class="spec"><span>Taglines · Manrope 500</span><span class="tag" style="font-size:30px">new media for the first continent</span></div>
+<div class="spec"><span>Taglines · Raleway 500</span><span class="tag" style="font-size:30px">new media for the first continent</span></div>
 <div class="spec"><span>Reading · Raleway 500</span><span style="font-family:var(--body);font-weight:500;font-size:18.5px;line-height:1.72;max-width:64ch">Every morning, millions of people cross Lagos in yellow buses that no ministry planned and no app can fully map. Long reads and newsletters are set in Raleway 500 at 18 to 19 px, on a 64-character line, with level (lining) numbers: 2026, 74%, ₦1,500.</span></div>
-<div class="spec"><span>Labels · Plex Mono 500</span><span class="label" style="font-size:14px">Toll Gate · Episode 04 · 12 min read</span></div>
+<div class="spec"><span>Labels · Raleway 600 capitals</span><span class="label" style="font-size:14px">Toll Gate · Episode 04 · 12 min read</span></div>
 </div></section>
 
 <section id="grounds"><div class="wrap">{head("09", "Grounds", "Flat first. Patterns cut from the fold.", "Most surfaces are a flat field with fine grain. Juwon's eight motifs, cut from the strip that makes the B, are the second ground, in our colourways. Textures come out for moments.")}
@@ -199,7 +199,32 @@ html = f"""<!doctype html>
 bs.forEach(b=>b.addEventListener('click',()=>{{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));
 document.querySelectorAll('.pt[data-motif]').forEach(p=>p.style.backgroundImage=`url(assets/patterns/${{p.dataset.motif}}-${{b.dataset.way}}.svg)`);}}));}}
 </script>
+<div id="editbar" class="editbar" data-editor-ui>
+<button type="button" id="ed-toggle" aria-pressed="false">Edit text</button>
+<button type="button" id="ed-copy" hidden>Copy page HTML</button>
+<button type="button" id="ed-save" hidden>Download index.html</button>
+<span id="ed-msg" role="status"></span></div>
+<script>
+{{const sel='h1,h2,h3,h4,p,li,figcaption b,figcaption span,.spec>span,.sw,.dl a,.label,.tag,.ctag';
+const bar=document.getElementById('editbar'),tg=document.getElementById('ed-toggle'),cp=document.getElementById('ed-copy'),sv=document.getElementById('ed-save'),msg=document.getElementById('ed-msg');
+let on=false;
+function setEdit(v){{on=v;tg.setAttribute('aria-pressed',v);tg.textContent=v?'Done editing':'Edit text';cp.hidden=!v;sv.hidden=!v;
+  document.querySelectorAll(sel).forEach(el=>{{if(el.closest('[data-editor-ui]'))return;if(v)el.setAttribute('contenteditable','true');else el.removeAttribute('contenteditable');}});
+  document.body.classList.toggle('editing',v);msg.textContent=v?'Click any text to change it.':'';}}
+function pageHTML(){{const d=document.documentElement.cloneNode(true);
+  d.querySelectorAll('[contenteditable]').forEach(e=>e.removeAttribute('contenteditable'));
+  d.querySelector('body').classList.remove('editing');
+  const b=d.querySelector('#editbar');b.querySelector('#ed-msg').textContent='';b.querySelector('#ed-toggle').textContent='Edit text';b.querySelector('#ed-toggle').setAttribute('aria-pressed','false');
+  b.querySelectorAll('#ed-copy,#ed-save').forEach(x=>x.hidden=true);
+  return '<!doctype html>'+String.fromCharCode(10)+d.outerHTML;}}
+tg.addEventListener('click',()=>setEdit(!on));
+cp.addEventListener('click',async()=>{{try{{await navigator.clipboard.writeText(pageHTML());msg.textContent='Copied. Paste it over index.html.';}}catch(e){{msg.textContent='Copy was blocked here: use Download, or open the page from the repo.';}}}});
+sv.addEventListener('click',()=>{{try{{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([pageHTML()],{{type:'text/html'}}));a.download='index.html';document.body.appendChild(a);a.click();a.remove();msg.textContent='Saved. Replace index.html in the repo with it.';}}catch(e){{msg.textContent='Download was blocked here: use Copy.';}}}});}}
+</script>
 </body></html>"""
+# lay the source out so it can be read and edited by hand
+html = re.sub(r'(?<!^)(<(?:section|header|nav|footer|figure|h2|h3|ul|div class="(?:grid|spec|col|head|folio|dl|rail|cols|wrap)[^"]*"))', r'\n\1', html)
+html = re.sub(r'(</(?:section|header|figure|ul)>)', r'\1\n', html)
 open(os.path.join(ROOT, "index.html"), "w").write(html)
 print("wrote index.html", len(html))
 
@@ -223,7 +248,7 @@ def reading(theme):
 <article>
 <span class="ctag" style="font-size:13px">Toll Gate · Essay<i></i></span>
 <h1>The price of a {loopword("passport", loopc)}</h1>
-<p class="stand">Sample article for the reading template. Keep the shape: one standfirst, two sentences at most, in Manrope.</p>
+<p class="stand">Sample article for the reading template. Keep the shape: one standfirst, two sentences at most, in Raleway 500.</p>
 <div class="byline"><span>By Author Name</span><span>Date</span><span>12 min read</span></div>
 <figure class="hero-img"><img src="assets/imagery/graded/pexels-36743658-{"cerulean" if dark else "harmattan"}.jpg" alt="A walker on a bridge over the Lagos lagoon"><span class="ear"></span></figure>
 <p class="cap">A bridge over the Lagos lagoon. Photograph: FERA, Pexels.</p>

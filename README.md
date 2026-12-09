@@ -28,7 +28,7 @@ Two marks and a set of colour fields. The **wordmark** is "The Broad" in Raleway
 | `assets/social/` | Stories, carousel, map card, clip frame, X header, Facebook cover |
 | `assets/video/` | Mark sting, wordmark intro and outro, title card, lower third, end card, a thumbnail for each column |
 | `assets/merch/`, `assets/street/` | Prints and mockups: hoodies, tees, totes, badge, poster board, bus shelter, lightbox |
-| `assets/fonts/` | Raleway, Manrope, IBM Plex Mono (all OFL) |
+| `assets/fonts/` | Raleway (OFL) |
 | `templates/` | Every artwork as editable HTML |
 | `scripts/` | The generators (below) |
 | `docs/The-Broad-Brand-Guidelines.pdf` | The guidelines PDF |
@@ -45,9 +45,19 @@ Grounds are flat colour with fine grain by default. Textures are for moments: co
 |---|---|
 | Headlines | Raleway 800, tight tracking |
 | Logo | Raleway 700 |
-| Taglines | Manrope 500 |
+| Taglines | Raleway 500, lowercase |
 | Reading | Raleway 500, 18 to 19 px, lining numbers: one family from headline to body |
-| Labels, captions, data | IBM Plex Mono |
+| Labels, captions, data | Raleway 600, spaced capitals |
+
+## Editing (for Juwon and anyone after)
+
+Everything is plain HTML and CSS, so it can be changed by hand.
+
+- **Colours and fonts:** all in `:root` at the top of `css/brand.css`. Change a value once and every page and template follows.
+- **Words on the brandbook:** open `index.html` in a browser and press **Edit text** (bottom right). Click any heading, caption or paragraph and type. Then **Download index.html** (or **Copy page HTML**) and replace `index.html` in the repo with it.
+- **Layout:** `index.html` is laid out to be read and edited directly; page styles are in `css/site.css`, reading-page styles in `css/reading.css`.
+- **Social, video, poster and merch artwork:** each piece is an HTML file in `templates/`. Edit it there, then run `python3 scripts/artwork.py` and `python3 scripts/mockups.py` to export the images again.
+- `scripts/site.py` builds `index.html` from scratch. Once `index.html` has been edited by hand, edit it directly and do not run `site.py` again, or the edits will be replaced.
 
 ## Rebuild the artwork
 

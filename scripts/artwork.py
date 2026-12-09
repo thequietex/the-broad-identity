@@ -3,7 +3,7 @@
     python3 scripts/artwork.py      # writes templates/*.html and assets/**.jpg|png
 Needs Playwright with Chromium (pip install playwright && playwright install chromium).
 
-System: flat colour fields with grain, Raleway 800 headlines, IBM Plex Mono labels, Manrope taglines,
+System: flat colour fields with grain, Raleway throughout (800 headlines, 600 labels, 500 taglines),
 photographs graded in the palette, the folded B, one loop per headline, the dog-ear on every card.
 """
 import json, os, re, sys
@@ -96,7 +96,7 @@ page("story-weekly", 1080, 1920, f"""
 <div style="height:10px;background:#1D120E;margin:44px 0 6px"></div><div style="height:2px;background:#1D120E"></div>
 {hl("This week, in " + loopword("full", "#C2380F") + " view.", 140, "#1D120E", "margin-top:90px")}
 <div style="margin-top:70px;height:420px;background:url({IMG}pexels-36037285-concrete.jpg) center/cover"></div>
-<ol style="font-family:var(--mono);font-size:34px;line-height:1.45;margin:56px 0 0;padding-left:1.2em;color:#1D120E">
+<ol style="font-family:var(--label);font-size:34px;line-height:1.45;margin:56px 0 0;padding-left:1.2em;color:#1D120E">
 <li>The naira's next move, and who pays for it.</li><li>Inside the queue at the Seme border.</li><li>Why Lagos runs on the danfo.</li></ol></div>
 <div class="abs" style="left:80px;right:80px;bottom:100px;display:flex;align-items:center;justify-content:space-between">
 <span class="label" style="font-size:24px;color:#C2380F">Tap the link to read</span>{mark(110, "bone")}</div></div>""",
@@ -122,14 +122,14 @@ page("carousel-2", 1080, 1350, f"""
 <div class="abs" style="left:100px;right:90px;top:120px;color:#1D120E">
 <p class="label" style="font-size:22px;color:#C2380F;margin:0 0 40px">The argument</p>
 {hl("The danfo is the plan the city wrote for itself.", 86, "#1D120E")}
-<p style="font-family:var(--mono);font-size:32px;line-height:1.6;margin:60px 0 0">Every morning, millions of people cross Lagos in yellow buses that no ministry planned and no app can fully map. Routes, fares and stops are set by drivers, conductors and unions, street by street.</p></div>
+<p style="font-family:var(--label);font-size:32px;line-height:1.6;margin:60px 0 0">Every morning, millions of people cross Lagos in yellow buses that no ministry planned and no app can fully map. Routes, fares and stops are set by drivers, conductors and unions, street by street.</p></div>
 {foot(2, "#C2380F")}</div>""", CAR + "carousel-2.png")
 
 bars = [("Danfo and minibus", 74), ("Private car", 7), ("Ride-hailing", 6), ("BRT", 9), ("Rail", 4)]
 mx = max(v for _, v in bars)
 rows = "".join(
     f'<div style="display:grid;grid-template-columns:330px 1fr 100px;align-items:center;gap:22px;margin-bottom:30px">'
-    f'<span style="font-family:var(--mono);font-size:28px">{k}</span><div style="height:44px;background:rgba(29,18,14,.1)">'
+    f'<span style="font-family:var(--label);font-size:28px">{k}</span><div style="height:44px;background:rgba(29,18,14,.1)">'
     f'<div style="height:100%;width:{v/mx*100:.0f}%;background:{"#C2380F" if i == 0 else "#1D120E"}"></div></div>'
     f'<span class="hl" style="font-size:40px;text-align:right">{v}%</span></div>' for i, (k, v) in enumerate(bars))
 page("carousel-3", 1080, 1350, f"""
@@ -160,7 +160,7 @@ AES = {"MLI", "BFA", "NER"}
 T, G = 66, 6
 cells = "".join(
     f'<div class="abs" style="left:{i*(T+G)}px;top:{j*(T+G)}px;width:{T}px;height:{T}px;background:{f};display:flex;align-items:center;justify-content:center;'
-    f'font-family:var(--mono);font-weight:600;font-size:15px;color:{c}">{a}</div>'
+    f'font-family:var(--label);font-weight:600;font-size:15px;color:{c}">{a}</div>'
     for a, n, i, j in tiles
     for f, c in [("#C2380F", BONE) if a in ECOWAS else (("#1D120E", BONE) if a in AES else ("#F4B48A", "#6B4636"))])
 gw = 13 * (T + G)
@@ -169,7 +169,7 @@ page("map-card", 1080, 1350, f"""
 <div class="abs" style="left:80px;right:80px;top:80px">{ctag("toll", None, 30)}
 {hl("West Africa, after the " + loopword("split", "#C2380F"), 84, "#1D120E", "margin-top:40px")}</div>
 <div class="abs" style="left:{(1080-gw)//2}px;top:420px;width:{gw}px;height:{10*(T+G)}px">{cells}</div>
-<div class="abs" style="left:80px;right:80px;bottom:120px;display:flex;gap:40px;font-family:var(--mono);font-size:24px;color:#1D120E">
+<div class="abs" style="left:80px;right:80px;bottom:120px;display:flex;gap:40px;font-family:var(--label);font-size:24px;color:#1D120E">
 <span><i style="display:inline-block;width:24px;height:24px;background:#C2380F;vertical-align:-4px;margin-right:10px"></i>ECOWAS members</span>
 <span><i style="display:inline-block;width:24px;height:24px;background:#1D120E;vertical-align:-4px;margin-right:10px"></i>Left in 2025 (AES)</span></div>
 <div class="abs label" style="left:80px;right:80px;bottom:56px;font-size:16px;color:#6B4636;display:flex;justify-content:space-between"><span>Template example · check membership before publishing</span><span>One square per country</span></div></div>""",
@@ -277,7 +277,7 @@ page("print-slogan-java", 1600, 1100, f"""<div class="fill" style="display:flex;
 {bare_b(150, "#1D120E", "#EF6A24")}{hl("New media<br>for the first<br>continent.", 190, "#1D120E", "line-height:.92")}</div>""", "assets/merch/print-slogan-java.png", **TP)
 page("print-columns-java", 1400, 1600, f"""<div class="fill" style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px;color:#1D120E">
 <div style="width:1100px;border-top:14px solid #1D120E;border-bottom:3px solid #1D120E;padding:26px 0;text-align:center" class="hl"><span style="font-size:150px">THE BROAD</span></div>
-<div style="display:grid;gap:18px;width:1100px">{''.join(f'<div style="display:flex;justify-content:space-between;border-bottom:2px solid #1D120E;padding:10px 0"><span class="hl" style="font-size:66px">{v}</span><span style="font-family:var(--mono);font-size:34px;align-self:center">{c}</span></div>' for v, c in [("Toll Gate", "Bi-weekly"), ("Salt", "Monthly"), ("Fictional Ideas", "Monthly"), ("The Weekly", "Weekly"), ("The Rant", "Bi-weekly")])}</div></div>""",
+<div style="display:grid;gap:18px;width:1100px">{''.join(f'<div style="display:flex;justify-content:space-between;border-bottom:2px solid #1D120E;padding:10px 0"><span class="hl" style="font-size:66px">{v}</span><span style="font-family:var(--label);font-size:34px;align-self:center">{c}</span></div>' for v, c in [("Toll Gate", "Bi-weekly"), ("Salt", "Monthly"), ("Fictional Ideas", "Monthly"), ("The Weekly", "Weekly"), ("The Rant", "Bi-weekly")])}</div></div>""",
      "assets/merch/print-columns-java.png", **TP)
 page("badge", 520, 650, f"""
 <div class="g-harm fill"><div class="grain"></div>

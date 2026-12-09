@@ -1,19 +1,15 @@
-/* The Broad: shared brand styles for the brandbook, reading pages and artwork templates. */
+/* The Broad: shared brand styles for the brandbook, reading pages and artwork templates.
+   EDIT HERE FIRST. Every colour and font in the system is a variable in :root below.
+   Change a value once and every page and template follows. One family: Raleway. */
 @font-face{font-family:Raleway;src:url(../assets/fonts/Raleway-Variable.ttf) format("truetype");font-weight:100 900;font-display:swap}
 @font-face{font-family:Raleway;src:url(../assets/fonts/Raleway-Italic-Variable.ttf) format("truetype");font-weight:100 900;font-style:italic;font-display:swap}
-@font-face{font-family:Manrope;src:url(../assets/fonts/Manrope-Variable.ttf) format("truetype");font-weight:200 800;font-display:swap}
-@font-face{font-family:"IBM Plex Mono";src:url(../assets/fonts/IBMPlexMono-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
-@font-face{font-family:"IBM Plex Mono";src:url(../assets/fonts/IBMPlexMono-Italic.ttf) format("truetype");font-weight:400;font-style:italic;font-display:swap}
-@font-face{font-family:"IBM Plex Mono";src:url(../assets/fonts/IBMPlexMono-Medium.ttf) format("truetype");font-weight:500;font-display:swap}
-@font-face{font-family:"IBM Plex Mono";src:url(../assets/fonts/IBMPlexMono-SemiBold.ttf) format("truetype");font-weight:600;font-display:swap}
-@font-face{font-family:"IBM Plex Mono";src:url(../assets/fonts/IBMPlexMono-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
 
 html{font-variant-numeric:lining-nums}
 :root{
   --bone:#F7F1EA;--harmattan:#EF6A24;--laterite:#C2380F;--haze:#F4B48A;--sceptre:#490B0C;--cerulean:#A4BCD4;
   --soil:#462E24;--java:#1D120E;--yellow:#F3E5C2;--linen:#CBC5BA;--soli:#9C9A97;--black:#111111;--white:#FFFFFF;
-  --head:Raleway,"Helvetica Neue",Arial,sans-serif;--logo:Raleway,sans-serif;--tag:Manrope,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  --head:Raleway,"Helvetica Neue",Arial,sans-serif;--logo:Raleway,sans-serif;--tag:Raleway,"Helvetica Neue",Arial,sans-serif;
+  --label:Raleway,"Helvetica Neue",Arial,sans-serif;  /* labels: Raleway 600, spaced capitals */
   --body:Raleway,"Helvetica Neue",Arial,sans-serif;  /* one family: Raleway 800 for headlines, 500 for reading */
   --metal:linear-gradient(45deg,#76716B 0%,#B9B4AE 48%,#F2EFEA 100%);
   --ear-hot:linear-gradient(45deg,#8A2E1A 0%,#C2380F 40%,#F4B48A 100%);
@@ -25,8 +21,8 @@ html{font-variant-numeric:lining-nums}
 
 /* Headlines: Raleway 800, tight */
 .hl{font-family:var(--head);font-weight:800;letter-spacing:-.03em;line-height:.95}
-.label{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.06em;text-transform:uppercase}
-.tag{font-family:var(--tag);font-weight:500}
+.label{font-family:var(--label);font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.tag{font-family:var(--tag);font-weight:500;letter-spacing:.005em}
 
 /* Flat grounds with grain (the default) */
 .g-bone{background:var(--bone);color:var(--java)}

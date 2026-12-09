@@ -1,4 +1,4 @@
-/* The Broad brandbook site. Bone pages, flat fields, Raleway 800 headlines, Plex Mono text. */
+/* The Broad brandbook site. Bone pages, flat fields, Raleway throughout. Colours and fonts live in css/brand.css. */
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:var(--bone);color:var(--java);font-family:var(--body);font-weight:500;font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -11,7 +11,7 @@ section.night{background:var(--night);color:var(--bone)}
 section.soil{background:var(--soil);color:var(--bone)}
 section.lat{background:var(--laterite);color:var(--bone)}
 section.haze{background:var(--haze)}
-.folio{display:flex;justify-content:space-between;border-top:1px solid currentColor;padding-top:10px;margin-bottom:34px;font-size:12px;font-family:var(--mono)}
+.folio{display:flex;justify-content:space-between;border-top:1px solid currentColor;padding-top:10px;margin-bottom:34px;font-size:12px;font-family:var(--label)}
 .head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:end;margin-bottom:44px}
 @media(max-width:860px){.head{grid-template-columns:1fr;gap:16px}}
 h2{font-family:var(--head);font-weight:800;letter-spacing:-.035em;font-size:clamp(38px,5vw,64px);line-height:.98;margin:0}
@@ -22,7 +22,7 @@ h3{font-family:var(--head);font-weight:800;letter-spacing:-.02em;font-size:22px;
 .g4{grid-template-columns:repeat(4,minmax(0,1fr))}.g5{grid-template-columns:repeat(5,minmax(0,1fr))}.g6{grid-template-columns:repeat(6,minmax(0,1fr))}
 @media(max-width:900px){.g3,.g4,.g5,.g6{grid-template-columns:repeat(2,minmax(0,1fr))}.g2{grid-template-columns:1fr}}
 figure{margin:0}
-figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:9px;font-size:12px;line-height:1.4;font-family:var(--mono)}
+figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:9px;font-size:12px;line-height:1.4;font-family:var(--label)}
 figcaption b{font-family:var(--head);font-weight:800;font-size:13px}
 figcaption span{opacity:.75;text-align:right}
 .tile{position:relative;overflow:hidden}
@@ -32,7 +32,7 @@ figcaption span{opacity:.75;text-align:right}
 
 nav.top{position:sticky;top:0;z-index:50;background:var(--bone);border-bottom:1px solid rgba(29,18,14,.15)}
 nav.top .wrap{display:flex;align-items:center;gap:20px;height:56px;overflow-x:auto;white-space:nowrap}
-nav.top a{text-decoration:none;font-size:12px;opacity:.75;font-family:var(--mono)}
+nav.top a{text-decoration:none;font-size:12px;opacity:.75;font-family:var(--label)}
 nav.top a:hover{opacity:1}
 nav.top .brand{opacity:1;display:flex;align-items:center;gap:10px;font-family:var(--head);font-weight:800;font-size:16px;margin-right:10px}
 
@@ -51,7 +51,7 @@ nav.top .brand{opacity:1;display:flex;align-items:center;gap:10px;font-family:va
 @media(max-width:800px){.spec{grid-template-columns:1fr}}
 
 .pt-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
-.pt-tabs button{font:500 12px/1 var(--mono);padding:11px 14px;border:1px solid currentColor;background:none;color:inherit;cursor:pointer;min-height:40px}
+.pt-tabs button{font:500 12px/1 var(--label);padding:11px 14px;border:1px solid currentColor;background:none;color:inherit;cursor:pointer;min-height:40px}
 .pt-tabs button[aria-pressed=true]{background:var(--java);color:var(--bone)}
 .pt{aspect-ratio:5/3;background-size:cover;background-position:center}
 
@@ -73,3 +73,13 @@ section.dark .ctag,section.night .ctag{background:#F7F1EA;color:#1D120E}
 .hero.glass{color:var(--yellow)}
 .hero.glass .mid{display:flex;align-items:center;justify-content:center;gap:clamp(20px,4vw,60px);flex-wrap:wrap}
 .hero.glass .rule{width:2px;height:120px;background:var(--linen);opacity:.9}
+
+/* Edit mode: click Edit text, change any words, then Copy or Download the page */
+.editbar{position:fixed;right:16px;bottom:16px;z-index:100;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 32px)}
+.editbar button{font:600 12px/1 var(--label);letter-spacing:.08em;text-transform:uppercase;min-height:44px;padding:0 16px;border:0;background:var(--java);color:var(--bone);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.editbar button[aria-pressed=true]{background:var(--harmattan);color:var(--java)}
+.editbar button:focus-visible{outline:3px solid var(--cerulean);outline-offset:2px}
+.editbar #ed-msg{font-size:12px;background:var(--bone);padding:6px 10px;color:var(--java)}
+.editbar #ed-msg:empty{display:none}
+body.editing [contenteditable]{outline:1px dashed rgba(194,56,15,.55);outline-offset:3px;cursor:text}
+body.editing [contenteditable]:focus{outline:2px solid var(--harmattan)}
