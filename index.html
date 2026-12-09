@@ -431,6 +431,9 @@ function pageHTML(){const d=document.documentElement.cloneNode(true);
   return '<!doctype html>'+String.fromCharCode(10)+d.outerHTML;}
 tg.addEventListener('click',()=>setEdit(!on));
 cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(pageHTML());msg.textContent='Copied. Paste it over index.html.';}catch(e){msg.textContent='Copy was blocked here: use Download, or open the page from the repo.';}});
-sv.addEventListener('click',()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([pageHTML()],{type:'text/html'}));a.download='index.html';document.body.appendChild(a);a.click();a.remove();msg.textContent='Saved. Replace index.html in the repo with it.';}catch(e){msg.textContent='Download was blocked here: use Copy.';}});}
+sv.addEventListener('click',async()=>{const html=pageHTML();
+  if(window.claude&&typeof window.claude.use==='function'){let dl=null;try{dl=await window.claude.use('downloads');}catch(e){}
+    if(dl){try{await dl.save({filename:'index.html',data:html});msg.textContent='Saved. Replace index.html in the repo with it.';}catch(e){msg.textContent='Not saved. Try again, or use Copy.';}return;}}
+  try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([html],{type:'text/html'}));a.download='index.html';document.body.appendChild(a);a.click();a.remove();msg.textContent='Saved. Replace index.html in the repo with it.';}catch(e){msg.textContent='Download was blocked here: use Copy.';}});}
 </script>
 </body></html>
