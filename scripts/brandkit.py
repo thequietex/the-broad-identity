@@ -35,6 +35,7 @@ PRESETS = {
     "bone": ("#1D120E", "#EF6A24", "#1D120E", "flat"),        # bone, white, noon
     "cer": ("#1D120E", "#F7F1EA", "#1D120E", "flat"),         # cerulean
     "lat": ("#F7F1EA", "#A4BCD4", "#F7F1EA", "flat"),         # laterite, sceptre flat
+    "night": ("#F7F1EA", "#F4B48A", "#F7F1EA", "glass"),      # night gradient (The Broad Business)
 }
 
 
